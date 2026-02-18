@@ -66,7 +66,7 @@ import '../styles/global.css';
 					</li>
 				</ul>
 
-				<a href="mailto:stbain@proton.me?subject=Starter%20Hosting%20Plan" 
+				<a href="#?subject=Starter%20Hosting%20Plan" 
 				   id="starter-plan"
 				   class="block w-full bg-gray-700 hover:bg-gray-600 text-white text-center py-3 rounded-lg font-semibold transition-colors">
 					Get Started
@@ -125,7 +125,7 @@ import '../styles/global.css';
 					</li>
 				</ul>
 
-				<a href="mailto:stbain@proton.me?subject=Professional%20Hosting%20Plan" 
+				<a href="#?subject=Professional%20Hosting%20Plan" 
 				   id="professional-plan"
 				   class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-lg font-semibold transition-colors">
 					Get Started
@@ -180,7 +180,7 @@ import '../styles/global.css';
 					</li>
 				</ul>
 
-				<a href="mailto:stbain@proton.me?subject=Enterprise%20Hosting%20Plan" 
+				<a href="#?subject=Enterprise%20Hosting%20Plan" 
 				   id="enterprise-plan"
 				   class="block w-full bg-gray-700 hover:bg-gray-600 text-white text-center py-3 rounded-lg font-semibold transition-colors">
 					Contact Sales
@@ -332,7 +332,7 @@ import '../styles/global.css';
 				We offer free migration assistance and 30-day money-back guarantee.
 			</p>
 			<div class="flex flex-col sm:flex-row gap-4 justify-center">
-				<a href="mailto:stbain@proton.me?subject=Hosting%20Consultation" 
+				<a href="#?subject=Hosting%20Consultation" 
 				   id="hosting-cta"
 				   class="bg-white text-gray-900 hover:bg-gray-100 px-10 py-4 rounded-lg font-semibold text-lg transition-colors">
 					Start Free Consultation
@@ -348,11 +348,12 @@ import '../styles/global.css';
 	<script>
 		document.addEventListener('DOMContentLoaded', function() {
 			// Obfuscate email addresses
-			const email = 'stbain' + '@' + 'proton.me';
+			const email = 'stuart' + '@' + 'packetvision.net';
 			const contactElements = document.querySelectorAll('#starter-plan, #professional-plan, #enterprise-plan, #hosting-cta');
 			
 			contactElements.forEach(element => {
-				element.href = element.href.replace('stbain@proton.me', email);
+				const subject = element.href.split('?subject=')[1] || '';
+				element.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject);
 			});
 		});
 	</script>

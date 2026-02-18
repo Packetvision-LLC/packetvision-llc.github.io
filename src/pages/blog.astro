@@ -100,7 +100,7 @@ const sortedPosts = blogPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.p
             <p class="text-gray-300 text-sm mb-4">
               Want to be notified when we publish our first post? Send us an email and we'll let you know.
             </p>
-            <a href="mailto:stbain@proton.me?subject=Blog%20Updates" 
+            <a href="#?subject=Blog%20Updates" 
                id="blog-notify"
                class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors inline-block">
               Notify Me
@@ -169,7 +169,7 @@ const sortedPosts = blogPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.p
         We'd love to hear what topics you'd like us to cover. Send us your suggestions 
         or questions about software development, cloud architecture, or technology trends.
       </p>
-      <a href="mailto:stbain@proton.me?subject=Blog%20Topic%20Suggestion" 
+      <a href="#?subject=Blog%20Topic%20Suggestion" 
          id="blog-suggestion"
          class="bg-white text-gray-900 hover:bg-gray-100 px-10 py-4 rounded-lg font-semibold text-lg transition-colors inline-block">
         Suggest a Topic
@@ -181,11 +181,11 @@ const sortedPosts = blogPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.p
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       // Obfuscate email addresses
-      const email = 'stbain' + '@' + 'proton.me';
+      const email = 'stuart' + '@' + 'packetvision.net';
       const contactElements = document.querySelectorAll('#blog-notify, #blog-suggestion');
       
       contactElements.forEach(element => {
-        element.href = element.href.replace('stbain@proton.me', email);
+        element.href = 'mailto:' + email + '?subject=' + encodeURIComponent(element.href.split('?subject=')[1] || '');
       });
     });
   </script>
