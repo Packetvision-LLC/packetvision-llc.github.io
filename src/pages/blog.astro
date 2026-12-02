@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import BlogSearch from '../components/BlogSearch.astro';
 import '../styles/global.css';
 
 // Get all published blog posts
@@ -50,9 +49,6 @@ const page = {
         </div>
       )}
     </section>
-
-    <!-- Blog Search -->
-    <BlogSearch />
 
     <!-- Blog Posts Section -->
     {page.data.length > 0 ? (
